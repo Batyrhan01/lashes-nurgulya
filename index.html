@@ -66,26 +66,6 @@ section{padding:84px 0}
 .prog .n{font:500 14px 'Roboto Serif',serif;color:var(--rose);letter-spacing:.08em}
 .prog h3{font-size:21px;margin:10px 0 8px}
 .prog p{margin:0;color:var(--muted);font-size:16px}
-/* builder */
-.build{background:var(--ink);color:#F4EBE4;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:56px}
-.build h2{font-size:clamp(26px,3vw,36px);line-height:1.15}
-.build .sm{color:#CDB9AE;font-size:15px;margin:14px 0 0}
-.grp{margin-top:26px}
-.grp>span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#CDB9AE;display:block;margin-bottom:10px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{font:500 15px 'Commissioner',sans-serif;color:#F4EBE4;background:transparent;border:1.5px solid #7d665e;border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
-.opts button[aria-pressed="true"]{background:#F4EBE4;color:var(--ink);border-color:#F4EBE4}
-.opts button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.eye{background:#EADBD2;border-radius:22px;padding:22px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
-.eye svg{width:100%;height:auto;display:block}
-.eye p{margin:8px 0 0;font-size:15px;min-height:46px}
-.eye small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
-.eye .btn{margin-top:16px;background:var(--ink)}
-/* how */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
-.how div{padding:26px 28px 0 0}
-.how b{font:500 20px 'Roboto Serif',serif;display:block;margin-bottom:6px}
-.how p{margin:0;color:var(--muted);font-size:16px}
 /* about */
 .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
 .about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
@@ -135,14 +115,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .cf-dots button::after{content:"";display:block;margin:-10px}
 @media (max-width:900px){
   nav{display:none}
-  .hero .wrap,.about .wrap,.find .wrap,.build{grid-template-columns:1fr}
+  .hero .wrap,.about .wrap,.find .wrap{grid-template-columns:1fr}
   .hero{padding:32px 0 48px}
   .hero-ph{max-width:420px}
   .hero-ph img{aspect-ratio:1/1}
   .hero-ph .tag{left:12px}
-  .prog,.how{grid-template-columns:1fr}
-  .how div{padding:20px 0 0}
-  .build{padding:28px 22px;gap:28px}
+  .prog{grid-template-columns:1fr}
   section{padding:56px 0}
   .about img{max-width:380px}
 }
@@ -228,40 +206,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <article><div class="n">06</div><h3>С нуля</h3><p>Опыт не нужен. Курс рассчитан на тех, кто никогда не наращивал ресницы.</p></article>
     </div>
 
-    <div class="build" id="effekt">
-      <div>
-        <p class="eyebrow" style="color:#CDB9AE">Попробуйте</p>
-        <h2>Какой эффект хотите освоить?</h2>
-        <p class="sm">Выберите объём и эффект: на схеме видно, как меняется длина ресниц вдоль века. Схема упрощённая, нарисована для примера.</p>
-        <div class="grp"><span>Объём</span>
-          <div class="opts" data-group="vol">
-            <button type="button" aria-pressed="true" data-v="1">Классика</button>
-            <button type="button" aria-pressed="false" data-v="2">2D</button>
-            <button type="button" aria-pressed="false" data-v="3">3D</button>
-          </div>
-        </div>
-        <div class="grp"><span>Эффект</span>
-          <div class="opts" data-group="fx">
-            <button type="button" aria-pressed="true" data-v="luch">Лучики</button>
-            <button type="button" aria-pressed="false" data-v="wet">Мокрый</button>
-            <button type="button" aria-pressed="false" data-v="fox">Лисий</button>
-            <button type="button" aria-pressed="false" data-v="doll">Кукольный</button>
-          </div>
-        </div>
-      </div>
-      <div class="eye">
-        <svg viewBox="0 0 400 220" role="img" aria-label="Схема ресниц на верхнем веке"><title>Схема ресниц</title>
-          <path d="M30 150 Q200 70 370 150 Q200 205 30 150Z" fill="#fff" stroke="#3B2A26" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="200" cy="140" r="30" fill="#B98E85"/><circle cx="200" cy="140" r="13" fill="#3B2A26"/>
-          <g id="lashes" stroke="#3B2A26" stroke-linecap="round" fill="none"></g>
-        </svg>
-        <div>
-          <p id="eyeTxt"></p>
-          <small>Внутренний угол слева, внешний справа.</small>
-          <a class="btn" id="eyeWa" href="#" target="_blank" rel="noopener">Спросить про этот эффект</a>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -316,52 +260,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 var NUM='77767849894';
 function wa(t){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(t)}
 document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa)});
-
-/* ---- Собери эффект ---- */
-(function(){
-  var g=document.getElementById('lashes'),txt=document.getElementById('eyeTxt'),eyeWa=document.getElementById('eyeWa');
-  var vol=1,fx='luch';
-  var N=15;
-  var DESC={luch:'Лучики: длинные ресницы чередуются с короткими, взгляд получается звёздчатым.',wet:'Мокрый: ресницы собраны в острые пучки, как после воды.',fox:'Лисий: длина растёт к внешнему углу, глаз вытягивается.',doll:'Кукольный: самые длинные ресницы в центре века, глаз выглядит круглее.'};
-  var VN={1:'классика',2:'2D',3:'3D'};
-  function len(i){
-    var t=i/(N-1);
-    if(fx==='luch') return i%2? 0.55:1;
-    if(fx==='wet') return [1,0.6,0.6][i%3]*(0.9+0.1*Math.sin(i));
-    if(fx==='fox') return 0.45+0.75*t;
-    return 0.5+0.65*Math.sin(Math.PI*t);
-  }
-  function draw(){
-    var s='';
-    for(var i=0;i<N;i++){
-      var t=i/(N-1),x=48+t*304;
-      var y=150-Math.sin(Math.PI*t)*62+(t*0)-0;
-      // верхнее веко: парабола по контуру Q-кривой
-      var yy=(1-t)*(1-t)*150+2*(1-t)*t*70+t*t*150;
-      yy=(1-t)*(1-t)*150+2*(1-t)*t*70+t*t*150;
-      var xx=(1-t)*(1-t)*30+2*(1-t)*t*200+t*t*370;
-      var ang=(-90+(t-0.5)*(fx==='wet'?34:78)) * Math.PI/180;
-      var L=62*len(i);
-      for(var k=0;k<vol;k++){
-        var da=(k-(vol-1)/2)*(0.11);
-        var a=ang+da, l=L*(1-Math.abs(k-(vol-1)/2)*0.08);
-        s+='<path d="M'+xx.toFixed(1)+' '+yy.toFixed(1)+' q'+(Math.cos(a)*l*0.5+4).toFixed(1)+' '+(Math.sin(a)*l*0.6).toFixed(1)+' '+(Math.cos(a)*l+ (t-0.5)*10).toFixed(1)+' '+(Math.sin(a)*l).toFixed(1)+'" stroke-width="'+(vol===1?3:2)+'"/>';
-      }
-    }
-    g.innerHTML=s;
-    txt.textContent=DESC[fx];
-    eyeWa.href=wa('Здравствуйте! Хочу научиться делать '+document.querySelector('[data-group=fx] [aria-pressed=true]').textContent.toLowerCase()+' эффект ('+VN[vol]+'). Подойдёт ли базовый курс?');
-  }
-  document.querySelectorAll('.opts').forEach(function(box){
-    box.addEventListener('click',function(e){
-      var b=e.target.closest('button');if(!b)return;
-      box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      if(box.dataset.group==='vol')vol=+b.dataset.v;else fx=b.dataset.v;
-      draw();
-    });
-  });
-  draw();
-})();
 
 /* ---- Карусель ---- */
 (function(){
